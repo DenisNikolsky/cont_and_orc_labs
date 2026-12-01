@@ -34,7 +34,11 @@ services:
   app:
     build: .
     container_name: nikolsky-assistant
+<<<<<<< HEAD
     command: uvicorn app.main:app --host 0.0.0.0 --port ${APP_PORT}
+=======
+    command: uvicorn main:app --host 0.0.0.0 --port ${APP_PORT}
+>>>>>>> 8f3515d6adb15ff13ac58bb577ea603bf340c9f7
     ports:
       - "${APP_PORT}:${APP_PORT}"
     environment:
