@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nikolsky-redis
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nikolsky-redis
+  template:
+    metadata:
+      labels:
+        app: nikolsky-redis
+    spec:
+      containers:
+        - name: redis
+          image: redis:7-alpine
+          ports:
+            - containerPort: 6379
+

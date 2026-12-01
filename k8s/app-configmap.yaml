@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nikolsky-app-config
+data:
+  APP_OWNER: "Denis Nikolsky"
+  REDIS_URL: "redis://nikolsky-redis:6379/0"
+  CACHE_TTL: "60"
+  POSTGRES_HOST: "nikolsky-postgres"
+  POSTGRES_PORT: "5432"
+  POSTGRES_DB: "nikolsky91"
+  POSTGRES_USER: "postgres"

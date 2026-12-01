@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nikolsky-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nikolsky-app
+  template:
+    metadata:
+      labels:
+        app: nikolsky-app
+    spec:
+      containers:
+        - name: app
+          image: nikolsky-app:lab5
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8091
+          envFrom:
+            - configMapRef:
+                name: nikolsky-app-config
+            - secretRef:
+                name: nikolsky-app-secret
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8091
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8091
+            initialDelaySeconds: 15
+            periodSeconds: 20
